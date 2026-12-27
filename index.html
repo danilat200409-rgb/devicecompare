@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DeviceCompare — сравнение смартфонов и ноутбуков, характеристики, тесты и рейтинги.">
+<title>DeviceCompare — сравнение техники</title>
+<style>
+:root{--bg:#0b0e14;--panel:#121722;--panel2:#171e2b;--line:#273244;--text:#eef3fb;--muted:#93a1b5;--accent:#8b7cff;--green:#42d6a4;--red:#ff7185;--amber:#f4c76b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#24204c 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{height:76px;border-bottom:1px solid #202938;background:#0b0e14dd;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:21px;font-weight:800;letter-spacing:-.7px}.brand b{color:var(--accent)}.navlinks{display:flex;gap:24px;color:var(--muted)}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:white}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);background:transparent}
+.hero{padding:68px 0 42px}.eyebrow{color:#b4aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-2.8px;max-width:780px;margin:15px 0}.hero p{color:var(--muted);font-size:17px;max-width:650px}
+.searchbox{display:flex;gap:10px;max-width:720px;margin-top:28px}.searchbox input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:white;padding:16px 18px;border-radius:13px;outline:none}.searchbox input:focus{border-color:var(--accent)}.primary{background:linear-gradient(135deg,#9b8cff,#7063e8);color:white;padding:13px 19px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px #7869ed33}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 15px;border-radius:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 48px}.stat{background:#121722aa;border:1px solid var(--line);border-radius:14px;padding:17px}.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:13px}
+.section{padding:20px 0 52px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.section h2{font-size:27px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);margin:5px 0 0}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:transparent;color:var(--muted);padding:9px 13px;border:1px solid var(--line);border-radius:10px}.tab.active{background:#28234c;color:#d8d2ff;border-color:#5146a5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.device{background:linear-gradient(160deg,#171f2d,#111722);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:.2s;position:relative;overflow:hidden}.device:hover{transform:translateY(-3px);border-color:#5a5295}.device-top{display:flex;justify-content:space-between;align-items:center}.type{font-size:11px;color:#b9adff;background:#2b2750;padding:5px 9px;border-radius:999px}.score{font-weight:800;color:var(--green);font-size:14px}.device-art{height:142px;display:grid;place-items:center;margin:10px 0 14px;background:radial-gradient(circle,#28264a 0,transparent 68%);font-size:76px}.device h3{margin:0;font-size:18px}.muted{color:var(--muted)}.spec-mini{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.spec-mini span{font-size:12px;color:#c1cada;background:#202938;padding:5px 8px;border-radius:7px}.price{font-size:19px;font-weight:800;margin:12px 0}.card-actions{display:flex;gap:8px}.card-actions button{flex:1}
+.comparebar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;background:#191d2c;border:1px solid #4d477e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 12px 45px #0009;max-width:calc(100% - 24px)}.comparebar.show{display:flex}.comparebar span{white-space:nowrap}.comparebar .names{color:var(--muted);font-size:12px;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.filters select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px}
+.comparison{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:auto}.comparison table{border-collapse:collapse;width:100%;min-width:600px}.comparison th,.comparison td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}.comparison th{background:#171e2b}.comparison td:first-child{color:var(--muted);width:25%}.winner{color:var(--green);font-weight:800}
+.detail{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}.detail.open{display:block}.detailgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:24px}.detailart{font-size:110px;text-align:center;padding:35px;background:radial-gradient(circle,#2a2850,transparent 70%);border-radius:14px}.scoreline{display:flex;justify-content:space-between;gap:10px;margin:10px 0}.bar{height:7px;background:#283142;border-radius:9px;overflow:hidden;flex:1;margin:7px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6f65df,#48d6a6);border-radius:9px}
+footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);font-size:13px}.notice{border:1px solid #62522e;background:#292316;color:#e8d5a5;padding:13px 15px;border-radius:12px;margin:18px 0 0;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.detailgrid{grid-template-columns:1fr}.hero{padding-top:48px}}
+@media(max-width:560px){.wrap{padding:0 16px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.searchbox{flex-direction:column}.sectionhead{align-items:flex-start;flex-direction:column}.comparebar{width:calc(100% - 20px);justify-content:space-between}.comparebar .names{max-width:100px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">Device<b>Compare</b></div><nav class="navlinks"><a href="#catalog">Каталог</a><a href="#compare">Сравнение</a><a href="#about">О проекте</a></nav><button class="pill" id="themeBtn">◐ Тема</button></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Техника. Характеристики. Выбор.</div>
+<h1>Выбирай технику<br><span style="color:#a99eff">с умом.</span></h1>
+<p>Сравни смартфоны и ноутбуки по характеристикам, производительности и возможностям. Всё важное — в одном месте.</p>
+<div class="searchbox"><input id="search" placeholder="Например, iPhone 17 Pro или MacBook Pro..." autocomplete="off"><button class="primary" onclick="doSearch()">Найти устройство →</button></div>
+<div class="stats"><div class="stat"><strong>2 категории</strong><span>Смартфоны и ноутбуки</span></div><div class="stat"><strong>1–6 устройств</strong><span>В одном сравнении</span></div><div class="stat"><strong>360°</strong><span>Обзор характеристик</span></div></div>
+</section>
+<section class="section" id="catalog">
+<div class="sectionhead"><div><h2>Популярные устройства</h2><p class="sub">Демо-каталог — данные и цены приведены для демонстрации интерфейса.</p></div><div class="tabs"><button class="tab active" data-type="all">Все</button><button class="tab" data-type="smartphone">Смартфоны</button><button class="tab" data-type="laptop">Ноутбуки</button></div></div>
+<div class="filters"><select id="brandFilter"><option value="all">Все бренды</option><option>Apple</option><option>Samsung</option><option>Google</option><option>ASUS</option><option>Lenovo</option></select><select id="sort"><option value="score">Сначала по рейтингу</option><option value="price">Сначала дешевле</option><option value="name">По названию</option></select></div>
+<div class="grid" id="devices"></div>
+<div class="detail" id="detail"></div>
+</section>
+<section class="section" id="compare">
+<div class="sectionhead"><div><h2>Сравнение устройств</h2><p class="sub">Добавьте устройства в сравнение, чтобы увидеть различия.</p></div><button class="secondary" onclick="clearCompare()">Очистить</button></div>
+<div id="comparisonContent"><div class="notice">Выберите два или более устройства в каталоге, нажав «В сравнение».</div></div>
+</section>
+<section class="section" id="about">
+<div class="sectionhead"><div><h2>Как работает DeviceCompare</h2><p class="sub">Понятная структура вместо бесконечных таблиц.</p></div></div>
+<div class="grid">
+<div class="device"><div class="eyebrow">01 / Найди</div><h3>Каталог и поиск</h3><p class="muted">Ищи модель по названию, бренду или категории. Фильтруй устройства под свои задачи.</p></div>
+<div class="device"><div class="eyebrow">02 / Изучи</div><h3>Полная карточка</h3><p class="muted">Ключевые характеристики, оценки категорий, плюсы и минусы в одном представлении.</p></div>
+<div class="device"><div class="eyebrow">03 / Сравни</div><h3>Выбери лучшее</h3><p class="muted">Сопоставляй характеристики бок о бок и принимай решение на основе своих приоритетов.</p></div>
+</div>
+<div class="notice">Важно: это интерактивный демонстрационный прототип. Он не подключён к реальным базам GSMArena, NotebookCheck и бенчмарков; характеристики, рейтинги и цены здесь примерные. Для публичного запуска потребуется backend, лицензированные источники данных и хостинг.</div>
+</section>
+</main>
+<div class="comparebar" id="comparebar"><div><b>Сравнение</b><div class="names" id="compareNames">0 устройств</div></div><button class="primary" onclick="showComparison()">Сравнить →</button><button class="secondary" onclick="clearCompare()">×</button></div>
+<footer><div class="wrap">© 2026 DeviceCompare · Демонстрационный прототип · Сделано для удобного выбора техники.</div></footer>
+<script>
+const data=[
+{id:'s26',type:'smartphone',brand:'Samsung',name:'Galaxy S26 Ultra',icon:'📱',score:94,price:129990,currency:'₽',display:'6.9″ AMOLED, 120 Гц',chip:'Флагманский чип',camera:'200 Мп',battery:'5000 мА·ч',ram:'12 ГБ',storage:'256 ГБ',pros:['Яркий дисплей','Универсальная камера','Высокая производительность'],cons:['Высокая цена','Крупный корпус']},
+{id:'ip17',type:'smartphone',brand:'Apple',name:'iPhone 17 Pro Max',icon:'📱',score:96,price:149990,currency:'₽',display:'6.9″ OLED, 120 Гц',chip:'Apple A-series',camera:'48 Мп система',battery:'Большая ёмкость',ram:'12 ГБ',storage:'256 ГБ',pros:['Мощная платформа','Долгая поддержка','Качественное видео'],cons:['Высокая цена','Ограниченная настройка']},
+{id:'pixel10',type:'smartphone',brand:'Google',name:'Pixel 10 Pro',icon:'📱',score:91,price:99990,currency:'₽',display:'6.3″ OLED, 120 Гц',chip:'Google Tensor',camera:'50 Мп система',battery:'4700 мА·ч',ram:'16 ГБ',storage:'256 ГБ',pros:['Вычислительная фотография','Чистый Android','Компактный размер'],cons:['Зарядка не самая быстрая','Доступность']},
+{id:'mbp',type:'laptop',brand:'Apple',name:'MacBook Pro 14',icon:'💻',score:97,price:219990,currency:'₽',display:'14.2″ Liquid Retina XDR',chip:'Apple M-series Pro',camera:'1080p веб-камера',battery:'До 18 ч*',ram:'18 ГБ',storage:'512 ГБ SSD',pros:['Экран высокого класса','Тихая работа','Автономность'],cons:['Цена','Ограниченный апгрейд']},
+{id:'zen',type:'laptop',brand:'ASUS',name:'Zenbook 14 OLED',icon:'💻',score:90,price:119990,currency:'₽',display:'14″ OLED, 120 Гц',chip:'Intel Core Ultra',camera:'FHD веб-камера',battery:'До 12 ч*',ram:'16 ГБ',storage:'1 ТБ SSD',pros:['Качественный OLED','Лёгкий корпус','Компактность'],cons:['Нагрев под нагрузкой','Память распаяна']},
+{id:'think',type:'laptop',brand:'Lenovo',name:'ThinkPad X1 Carbon',icon:'💻',score:92,price:189990,currency:'₽',display:'14″ IPS / OLED',chip:'Intel Core Ultra',camera:'FHD веб-камера',battery:'До 15 ч*',ram:'32 ГБ',storage:'1 ТБ SSD',pros:['Клавиатура','Надёжный корпус','Мобильность'],cons:['Высокая цена','Не игровая графика']}
+];
+let currentType='all', selected=[];
+const $=id=>document.getElementById(id);
+function money(d){return d.price.toLocaleString('ru-RU')+' '+d.currency}
+function render(){
+ let q=$('search').value.toLowerCase(), brand=$('brandFilter').value, sort=$('sort').value;
+ let arr=data.filter(d=>(currentType==='all'||d.type===currentType)&&(brand==='all'||d.brand===brand)&&(`${d.brand} ${d.name}`.toLowerCase().includes(q)));
+ arr.sort((a,b)=>sort==='price'?a.price-b.price:sort==='name'?a.name.localeCompare(b.name):b.score-a.score);
+ $('devices').innerHTML=arr.map(d=>`<article class="device"><div class="device-top"><span class="type">${d.type==='smartphone'?'СМАРТФОН':'НОУТБУК'}</span><span class="score">★ ${d.score}/100</span></div><div class="device-art">${d.icon}</div><div class="muted">${d.brand}</div><h3>${d.name}</h3><div class="spec-mini"><span>${d.display}</span><span>${d.ram} RAM</span></div><div class="price">${money(d)}</div><div class="card-actions"><button class="secondary" onclick="openDetail('${d.id}')">Характеристики</button><button class="primary" onclick="toggleCompare('${d.id}')">${selected.includes(d.id)?'✓ Добавлено':'＋ В сравнение'}</button></div></article>`).join('')||'<p class="muted">Ничего не найдено. Попробуйте изменить запрос.</p>';
+}
+function doSearch(){render();$('catalog').scrollIntoView({behavior:'smooth'})}
+function openDetail(id){
+ const d=data.find(x=>x.id===id);
+ $('detail').classList.add('open');
+ $('detail').innerHTML=`<div class="sectionhead"><div><div class="eyebrow">${d.brand}</div><h2>${d.name}</h2><p class="sub">Демонстрационная карточка устройства</p></div><button class="secondary" onclick="$('detail').classList.remove('open')">Закрыть ×</button></div><div class="detailgrid"><div class="detailart">${d.icon}<div style="font-size:14px;color:var(--muted)">${money(d)}</div></div><div><div style="font-size:32px;font-weight:850;color:var(--green)">${d.score}/100 <span style="font-size:13px;color:var(--muted);font-weight:500">общая оценка</span></div>${[['Дисплей',94],['Производительность',96],['Камера',92],['Автономность',85],['Цена/качество',82]].map(([n,v])=>`<div class="scoreline"><span style="width:145px">${n}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}<h3>Ключевые характеристики</h3><p class="muted">Экран: ${d.display}<br>Процессор: ${d.chip}<br>Камера: ${d.camera}<br>Батарея: ${d.battery}<br>Память: ${d.ram} RAM · ${d.storage}</p><div class="card-actions"><button class="primary" onclick="toggleCompare('${d.id}')">＋ Добавить к сравнению</button></div></div></div><div class="grid" style="margin-top:20px"><div class="device"><h3 style="color:var(--green)">Преимущества</h3>${d.pros.map(x=>'✓ '+x).join('<br>')}</div><div class="device"><h3 style="color:var(--red)">Недостатки</h3>${d.cons.map(x=>'− '+x).join('<br>')}</div><div class="device"><h3>Тесты и источники</h3><p class="muted">Данные тестов не подключены в демоверсии. В рабочей версии каждый показатель будет иметь источник, дату и статус проверки.</p></div></div>`;
+ $('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toggleCompare(id){if(selected.includes(id))selected=selected.filter(x=>x!==id);else if(selected.length<6)selected.push(id);else alert('Можно сравнить не более 6 устройств.');updateCompare();render()}
+function updateCompare(){
+ $('comparebar').classList.toggle('show',selected.length>0);
+ $('compareNames').textContent=selected.map(id=>data.find(d=>d.id===id).name).join(' · ')||'0 устройств';
+}
+function clearCompare(){selected=[];updateCompare();render();$('comparisonContent').innerHTML='<div class="notice">Выберите устройства в каталоге, чтобы начать сравнение.</div>'}
+function showComparison(){
+ if(selected.length<2){alert('Добавьте минимум два устройства.');return}
+ let ds=selected.map(id=>data.find(d=>d.id===id));
+ let rows=[['Общая оценка',d=>d.score+'/100'],['Цена',money],['Экран',d=>d.display],['Процессор',d=>d.chip],['Камера',d=>d.camera],['Батарея',d=>d.battery],['ОЗУ',d=>d.ram],['Накопитель',d=>d.storage]];
+ $('comparisonContent').innerHTML=`<div class="comparison"><table><thead><tr><th>Характеристика</th>${ds.map(d=>`<th>${d.brand}<br>${d.name}</th>`).join('')}</tr></thead><tbody>${rows.map(([label,fn])=>`<tr><td>${label}</td>${ds.map(d=>`<td class="${label==='Общая оценка'&&d.score===Math.max(...ds.map(x=>x.score))?'winner':''}">${fn(d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="muted" style="font-size:12px">* Данные демонстрационные. Оценки не являются результатами независимых лабораторных испытаний.</p>`;
+ $('compare').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentType=b.dataset.type;render()}));
+$('search').addEventListener('input',render);$('brandFilter').addEventListener('change',render);$('sort').addEventListener('change',render);
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');if(document.body.classList.contains('light')){document.documentElement.style.setProperty('--bg','#f2f4f8');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--panel2','#edf0f6');document.documentElement.style.setProperty('--line','#d9deea');document.documentElement.style.setProperty('--text','#172033');document.documentElement.style.setProperty('--muted','#657187')}else{['--bg','--panel','--panel2','--line','--text','--muted'].forEach((v,i)=>document.documentElement.style.removeProperty(v))}});
+render();
+</script>
+</body>
+</html>
